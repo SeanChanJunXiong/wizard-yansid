@@ -27,8 +27,11 @@ app.use(function(req,res,next){
 });
 
 
-app.use(serveStatic(__dirname+"/public"));
+app.use(serveStatic(__dirname+"/Public"));
 
+app.get('/', (req, res) => {
+    res.sendFile(__dirname + '/Public/index.html');
+});
 
 app.listen(port,hostname,function(){
 
